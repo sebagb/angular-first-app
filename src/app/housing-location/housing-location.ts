@@ -1,9 +1,10 @@
 import { Component, input } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { HousingLocationInfo } from '../housinglocation';
 
 @Component({
   selector: 'app-housing-location',
-  imports: [],
+  imports: [RouterLink, RouterOutlet],
   template: `
     <section class="listing">
       <img
@@ -19,6 +20,9 @@ import { HousingLocationInfo } from '../housinglocation';
         {{ housingLocation().city }},
         {{ housingLocation().state }}
       </p>
+      <a [routerLink]="['/details', housingLocation().id]">
+        Learn More
+    </a>
     </section>
   `,
   styleUrls: ['housing-location.css']
